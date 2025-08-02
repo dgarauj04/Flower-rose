@@ -1,0 +1,20 @@
+{
+  "name": "flower",
+  "version": "1.0.0",
+  "description": "Design de uma flor animada em sass e html",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass": "sass --watch styles.scss ./css/styles.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dgarauj04/PrinceFoxFlower.git"
+  },
+  "author": "Douglas Araujo",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dgarauj04/PrinceFoxFlower/issues"
+  },
+  "homepage": "https://github.com/dgarauj04/PrinceFoxFlower#readme"
+}

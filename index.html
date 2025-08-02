@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>Rosa</title>
+</head>
+
+<body class="not-loaded">
+  <main>
+  <section class="night" id="nightSky">
+    <div class="star"></div>
+  </section>
+
+  <section class="flowers">
+    <div class="grow-glass glass">
+      <div class="flower__glass flower__glass--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+    
+    <button class="reverse-btn" onclick="reverseAnimation()"><ion-icon name="heart-outline"></ion-icon></button>
+    
+    <div class="flower">
+      <div class="flower__leafs flower__leafs--1" id="flowerLeafs">
+        <div class="flower__leaf flower__leaf--0"></div>
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__leaf flower__leaf--7"></div>
+        <div class="flower__leaf flower__leaf--8"></div>
+        <div class="flower__leaf flower__leaf--9"></div>
+        <div class="flower__leaf flower__leaf--10"></div>
+        
+         <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--0">
+        <div class="flower__g-front__leaf--0"></div>
+        </div>
+        
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+        <div class="flower__g-front__leaf"></div>
+        </div>
+          
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+        <div class="flower__g-front__leaf"></div>
+        </div>
+        
+        <div class="flower__red-circle"></div>
+      </div>
+      
+      <div class="flower__line">
+         <div class="flower__g-fr flower__g-fr--1">
+           <div class="leaf leaf--1"></div>
+           <div class="flower__line__leaf flower__line__leaf--1"></div>
+           <div class="flower__line__leaf flower__line__leaf--2"></div>              <div class="flower__line__leaf flower__line__leaf--5"></div>
+        </div>
+        
+        <div class="flower__g-fr flower__g-fr--2">
+           <div class="leaf leaf--2"></div>
+           <div class="flower__line__leaf flower__line__leaf--3"></div>
+           <div class="flower__line__leaf flower__line__leaf--4"></div>
+           <div class="flower__line__leaf flower__line__leaf--6"></div>
+        </div>
+        
+        <div class="flower__line__leaf flower__line__leaf--7"></div>
+      </div>
+    </div>
+
+    <div class="grow-glass glass">
+      <div class="flower__glass flower__glass--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+    
+<!--grama-->
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.8s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div><!--mini na esquerda da esquerda-->
+
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div><!--mini na esquerda-->
+
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div><!--mini na direita-->
+
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div><!--fundo direita-->
+  </section>
+  
+  <section class="earth">
+    <div class="earth__circle earth__circle--1"></div>
+    <div class="earth__circle earth__circle--2"></div>
+    <div class="earth__circle earth__circle--3"></div>
+    <div class="earth__circle earth__circle--4"></div>
+    <div class="earth__circle earth__circle--5"></div> 
+  </section>
+  </main>
+  
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

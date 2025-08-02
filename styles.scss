@@ -1,0 +1,927 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) scale(1.1);
+  width: 100vw;
+  height: 100vh;
+  z-index: -9999;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(ellipse at top, transparent 0%, #000311), radial-gradient(ellipse at bottom, #190000, rgba(145, 233, 255, 0.2)), repeating-linear-gradient(220deg, #000000 0px, #000000 19px, transparent 19px, transparent 22px), repeating-linear-gradient(189deg, #000000 0px, #000000 19px, transparent 19px, transparent 22px);
+}
+
+.star {
+      position: absolute;
+      color: #edbb19;
+      opacity: 0;
+      z-index: -999;
+      animation: grow-star 2s 2.3s backwards, blink 4s ease-in-out infinite;
+      text-shadow: 0 0 0.8vmin #ffffffcc;
+    }
+    
+    @keyframes blink {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+    
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.1;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes grow-star {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+}
+
+.flower {
+  position: absolute;
+  top: -9vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+  animation: moving-flower-1 4s linear infinite;
+    .flower__line {
+      $delay: 0.3s;
+      height: 56vmin;
+      animation-delay: $delay;
+//petalas animation
+      &__leaf {
+        &--0 {
+         animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; 
+        }
+        
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+        }
+
+        &--4 {
+          animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+        }
+
+        &--5 {
+          animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+        }
+
+        &--6 {
+          animation: blooming-leaf-right var(--fl-speed) 2s backwards;
+        }
+        
+        &--7 {
+          animation: blooming-leaf-left var(--fl-speed) 1.4s backwards;
+        }
+        
+        &--8 {
+          animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+        }
+        
+        &--9 {
+          animation: blooming-leaf-right var(--fl-speed) 1.2s backwards;
+        }
+        
+        &--10 {
+          animation: blooming-leaf-right var(--fl-speed) 2s backwards;
+        }
+        
+        &--11 {
+          animation: blooming-leaf-right var(--fl-speed) 1.2s backwards;
+        }
+      }
+    }
+//petalas 
+  &__leafs {
+    position: relative;
+    animation: blooming-flower 2s backwards;
+
+    $delay: 0.8;
+    $inc: 0.3;
+
+    @for $i from 1 through 3 {
+      &--#{$i} {
+        $delay: $delay + $inc;
+        animation-delay: #{$delay}s;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -100%);
+      width: 8vmin;
+      height: 8vmin;
+      background-color: #6bf0ff;
+      filter: blur(10vmin);
+    }
+  }
+
+  &__leaf {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8vmin;
+    height: 11vmin;
+    border-radius: 30% 25% 45% 44%/47% 36% 48% 62%;
+    background-color: #ffa7c0;
+    background-image: linear-gradient(to top, #af002c, #ff5e8c);
+    transform-origin: bottom center;
+    opacity: 0.8;
+    box-shadow: inset 0 0 2vmin rgba(73, 0, 21, 0.5), 0 0 4px 2px #ff75aa;
+
+    &--0 {
+       transform: translate(-45%, -7%) rotateY(40deg) rotateX(39deg);
+      border-radius: 45% 25% 41% 44% / 47% 36% 48% 62%;
+    }
+    
+    &--1 {
+      transform: translate(-34%, 2%) rotateY(20deg) rotateX(-32deg);
+    }
+
+    &--2 {
+      transform: translate(-50%, -1%) rotateX(30deg);
+    }
+
+    &--3 {
+      transform: translate(-65%, 10%) rotateY(40deg) rotateX(33deg);
+      z-index: 3;
+    }
+    
+    &--4 {
+      transform: translate(-72%, 9%) rotateY(33deg) rotateX(51deg);
+      border-radius: 25% 60% 45% 40% / 47% 36% 48% 62%;
+      z-index: 3;
+    }
+    
+    &--5 {
+    transform: translate(-53%, 0%) rotateY(10deg) rotateX(-48deg);
+    z-index: 7;
+    }
+    
+    &--6 {
+      transform: translate(-34%, -2%) rotateY(31deg) rotateX(-44deg);
+    z-index: 5;
+      border-radius: 60% 25% 45% 40% / 47% 36% 48% 62%;
+    }
+    
+    &--7 {
+      transform: translate(-73%, 11%) rotateY(35deg) rotateX(66deg);
+      z-index: 7;
+      background-image: linear-gradient(to top left, #af002c, #ff5e8c);
+    }
+    
+    &--8 {
+      transform: translate(-13%, 14%) rotateY(40deg) rotateX(-45deg);
+      z-index: 6;
+    }
+    
+    &--9 {
+      transform: translate(-25%, 14%) rotateY(35deg) rotateX(-67deg);
+      z-index: 5;
+    }
+
+    &--10 {
+      transform: translate(-23%, 11%) rotateY(-20deg) rotateX(65deg);
+      z-index: 8;
+      background-image: linear-gradient(to top right, #af002c, #ff5e8c);
+    }
+  }
+
+  &__red-circle {
+    position: absolute;
+    left: -2vmin;
+    top: -10vmin;
+    width: 6vmin;
+    height: 4vmin;
+    border-radius: 50%;
+    background-image: linear-gradient(to top, #af002c, #e23063);
+    transform: rotateX(55deg);
+    box-shadow: 0px 0px 7px 1px #c46580a3, 0px 0px 5px 1px #7a0125 inset;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 20%;
+      top: 20%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      border-radius: inherit;
+      background-image: repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), linear-gradient(90deg, #ff1270, #bf0f3e);
+    box-shadow: 0px 0px 7px 1px #ffa7c1b0, 0px 0px 5px 2px #450015 inset;
+    transform: rotateX(43deg);
+    }
+    &::before {
+    content: "";
+    width: 2.2vmin;
+    height: 2vmin;
+    border-top-left-radius: 100%;
+    border-bottom-left-radius: 100%;
+    border-left: 0.7vmin solid #7a0b44;
+    mask-image: linear-gradient(to top, transparent 28%, #7a0b44 20%);
+    position: absolute;
+    z-index: 2;
+    top: 1vmin;
+    right: 3vmin;
+    transform: rotate(115deg) skewY(50deg);
+    }
+  }
+
+  &__line {
+    height: 60vmin;
+    width: 1.5vmin;
+    background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgb(163 255 191 / 23%)), linear-gradient(to top, transparent 10%, #295b01, #092c01);
+    box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+    animation: grow-flower-tree 4s backwards;
+    
+    &__leaf {
+      --w: 7vmin;
+      --h: calc(var(--w) + 2vmin);
+      position: absolute;
+      top: 20%;
+      left: 90%;
+      width: var(--w);
+      height: var(--h);
+      border-top-right-radius: var(--h);
+      border-bottom-left-radius: var(--h);
+      background-image: linear-gradient(to top, rgb(2 35 2 / 43%), #047616);
+      box-shadow: 0px -2px 4px 0.5px #009536d9;
+      
+      &--1 {
+     top: -13%;
+    left: -27%;
+    transform: rotate(13deg) rotateY(30deg) scale(0.9);
+      }
+
+      &--2 {
+      top: -27%;
+    left: 53%;
+    transform: rotate(80deg) rotateY(30deg);
+      }
+
+      &--3,
+      &--4,
+      &--6 {
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-left-radius: var(--h);
+        border-bottom-right-radius: var(--h);
+        left: -50%;
+        top: -25%;
+        transform: rotate(-92deg) rotateY(30deg);
+      }
+
+      &--4 {
+      top: 65%;
+      left: -40%;
+      transform: rotate(-65deg);
+      }
+
+      &--5 {
+      top: 0%;
+    left: 65%;
+    transform-origin: left;
+    transform: rotate(105deg) rotateY(30deg) scale(0.6);
+      }
+
+      &--6 {
+    top: -14%;
+    left: 14%;
+    transform-origin: right;
+    transform: rotate(-20deg) rotateY(30deg) scale(0.6);
+      }
+      
+      &--7 {
+      top: 1%;
+      left: 3.4vmin;
+      transform-origin: left;
+      transform: rotate(85deg) rotateY(30deg) scale(0.6);
+      }
+      
+       &--1, &--2, &--5, &--7 {
+        &::before {
+       content: "";
+       width: 5vmin;
+       height: 10vmin;
+       border-top-left-radius: 80%;
+       border-left: 0.5vmin solid #166a01;
+       -webkit-mask-image: linear-gradient(to top, transparent 25%, #0f2200 50%);
+       position: absolute;
+       top: 0vmin;
+       right: -1.5vmin;
+       transform: rotate(-53deg) rotateX(30deg);
+        }
+      }
+      
+      &--3, &--4, &--6 {
+        &::before {
+       content: "";
+       width: 5vmin;
+       height: 10vmin;
+       border-top-left-radius: 80%;
+       border-left: 0.5vmin solid #166a01;
+       -webkit-mask-image: linear-gradient(to top, transparent 25%, #0f2200 50%);
+       position: absolute;
+       top: 1vmin;
+       right: 4vmin;
+       transform: rotate(-125deg) rotateX(145deg);
+        }
+      }
+    }
+  } //cabo e folhas no cabo
+
+  &__glass {
+    position: absolute;
+    top: -31vmin;
+    left: -30vmin;
+    transform-origin: bottom left;
+    transform: rotate(-8deg);
+
+    .leaf {
+      width: 46vmin;
+      height: 105vmin;
+      border-top-left-radius: 100%;
+       border-left: 1vmin solid #c8e3db73;
+      background-image: linear-gradient(to bottom, transparent, #121212e0 60%);
+     -webkit-mask-image: linear-gradient(to top, transparent 30%, #c8e3dbbf 60%);
+        filter: blur(0.3vmin);
+        opacity: 0.8;
+    }
+
+    &--2 {
+      left: 25vmin;
+      transform: rotate(10deg) rotateY(-150deg);
+    }
+  }
+  
+  &__g-front {
+    position: absolute;
+    bottom: 6vmin;
+    left: 2.5vmin;
+    z-index: 100;
+    transform-origin: bottom center;
+    animation: flower__g-front-ans 1.6s linear infinite;
+
+    @keyframes flower__g-front-ans {
+      0%,
+      100% {
+        transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      }
+      50% {
+        transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+      }
+    }
+
+    &__leaf-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: bottom left;
+      transform: rotate(10deg);
+      z-index: 10;
+      &--0 {
+       top: 0.5vmin;
+       left: 0.7vmin;
+       transform: rotate(45deg) rotateY(145deg);
+       z-index: 11;
+      }
+      
+      &--1 { 
+        top: -2.5vmin;
+        left: 2vmin;
+        transform: rotate(-23deg) rotateY(142deg);
+        animation: flower__g-front__leaf-ans 1s 1.7s ease-in-out forwards;
+      }
+
+      &--2 {
+        top: -2.5vmin;
+        left: -0.5vmin;
+        transform: rotateY(-33deg) rotate(22deg);
+        animation: flower__g-front__leaf-ans-2 1s 1.7s ease-in-out forwards;
+      }
+
+      @keyframes flower__g-front__leaf-ans-2 {
+        0% {
+        transform: rotate(-33deg) rotateY(-22deg) scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: rotateY(33deg) rotate(22deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+      @keyframes flower__g-front__leaf-ans {
+         0% {
+        transform: rotate(23deg) rotateY(-142deg) scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: rotate(-23deg) rotateY(142deg) scale(1);
+        opacity: 1;
+      }
+     }
+    }
+
+    &__leaf {
+    width: 7.5vmin;
+    height: 7vmin;
+    border-radius: 60% 0% 20% 100% / 70% 55% 0% 20%;
+    box-shadow: inset 0 2px 1vmin rgba(44, 238, 252, 0.2);
+    background-image: linear-gradient(to bottom left, transparent, #000000), linear-gradient(to bottom right, #33ab13ed 50%, transparent 50%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom right, #33ab13ed 50%, transparent 50%, transparent);
+    mask-image: linear-gradient(to bottom right, #33ab13ed 50%, transparent 50%, transparent);
+      
+      &--0 {
+    width: 5vmin;
+    height: 4vmin;
+    border-radius: 3vmin 9vmin 3vmin 0vmin;
+    background-image: linear-gradient(to bottom left, #068f05, #0e230ae0);
+    opacity: 0.9;
+      }
+    }
+  }
+
+  &__g-fr {
+    position: absolute;
+    transform-origin: bottom left;
+    z-index: 10;
+    
+    &--1 {
+    bottom: 9vmin;
+    left: -3vmin;
+    animation: flower__g-fr-ans-1 2s linear infinite;
+      
+    @keyframes flower__g-fr-ans-1 {
+      0%,
+      100% {
+        transform: rotate(30deg);
+      }
+      50% {
+        transform: rotate(33deg);
+      }
+    }
+  }
+    
+    &--2 {
+    top: 11vmin;
+    left: -3vmin;
+    animation: flower__g-fr-ans-2 2s linear infinite;
+      
+      @keyframes flower__g-fr-ans-2 {
+        0%,
+        100% {
+          transform: rotate(-30deg);
+        }
+        50% {
+          transform: rotate(-33deg);
+        }
+      }
+    }
+
+    .leaf {
+   width: 10vmin;
+    height: 20vmin;
+    border-top-left-radius: 100%;
+    border-left: 1vmin solid #2c4e01;
+    -webkit-mask-image: linear-gradient(to top, transparent 33%, #2c4e01 50%);
+    position: relative;
+    animation: grow-ans 2s 1.2s backwards;
+      &--2 {
+        transform: rotate(-9deg) rotateY(160deg);      
+      }
+    }
+  }
+}
+
+.flower__leaf.color-transition {
+  background-image: linear-gradient(to bottom, #af002c, #ff5e8c) !important;
+}
+
+.reverse-btn {
+    position: absolute;
+    bottom: 31vmin;
+    left: -2.5vmin;
+    padding: 1vmin;
+    font-size: 6.5vmin;
+    z-index: 16;
+    display: flex;
+    background: transparent;
+    color: #535353;
+    border: none;
+    border-radius: 24vmin;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: grow-ans 2s 3.5s backwards, btn-float 3.6s ease-in-out infinite;
+
+        &:hover {
+          color: #ffe1ed;
+        }
+
+        &:active {
+          color: #c90039;
+          transform: translateX(-50%) scale(0.95);
+        }
+  }
+.reverse-btn.active {
+   color: #c90039;
+   background-image: radial-gradient(#7c0b348c 50%, #00000000);
+  transform: translateX(-50%) scale(0.95);
+}
+@keyframes btn-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2vmin) scale(1.1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.long-g {
+    position: absolute;
+    top: 48vmin;
+    left: -25vmin;
+    transform-origin: bottom left;
+    filter: blur(0.2vmin);
+  transform: scale(0.6);
+  opacity: 0.9;
+    z-index: -1;
+
+  &--1 {
+    bottom: 8vmin;
+    left: -20vmin;
+    transform: scale(0.5) rotate(0deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 40%,
+        #1e3d00f2 80%
+      ) !important;
+
+      &--1 {
+        --w: 5vmin;
+        --h: 60vmin;
+        left: -2vmin;
+        transform: rotate(3deg) rotateY(-180deg);
+      }
+    }
+  }
+
+  &--2 {
+    bottom: 10vmin;
+    left: 4vmin;
+    transform-origin: center;
+    transform: scale(0.6) rotateX(60deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 50%,
+        #1e3d00f2 80%
+      ) !important;
+
+      &--1 {
+        left: -1vmin;
+        transform: rotateY(-180deg);
+      }
+    }
+  }
+
+  &--3 {
+    left: -2vmin;
+    bottom: 11vmin;
+    transform-origin: center;
+    transform: scale(0.7) rotateX(60deg) rotateY(162deg);
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 40%,
+        #1e3d00f2 80%
+      ) !important;
+    }
+  }
+
+  &--4 {
+    left: -6vmin;
+    bottom: 10vmin;
+    transform-origin: center;
+    transform: scale(0.7) rotateX(60deg) rotateY(190deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 50%,
+       #1e3d00f2 80%
+      ) !important;
+    }
+  }
+
+  &--7 {
+    left: 22vmin;
+    bottom: 9vmin;
+    z-index: -1;
+    transform: scale(0.6) rotate(4deg);
+  }
+
+  .leaf {
+    --w: 15vmin;
+    --h: 40vmin;
+    --c: #30830fd9;
+
+    position: absolute;
+    bottom: 0;
+    width: var(--w);
+    height: var(--h);
+    border-top-left-radius: 100%;
+    border-left: 2vmin solid var(--c);
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 20%,
+      var(--dark-color)
+    );
+
+    transform-origin: bottom center;
+
+    &--0 {
+      left: 2vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    &--1 {
+      --w: 5vmin;
+      --h: 38vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    &--2 {
+      --w: 10vmin;
+      --h: 40vmin;
+      left: -0.5vmin;
+      bottom: 5vmin;
+      transform-origin: bottom left;
+      transform: rotateY(-180deg);
+      animation: leaf-ans-2 3s linear infinite;
+    }
+
+    &--3 {
+      --w: 5vmin;
+      --h: 30vmin;
+      left: -1vmin;
+      bottom: 3.2vmin;
+      transform-origin: bottom left;
+      transform: rotate(-10deg) rotateY(-180deg);
+      animation: leaf-ans-3 3s linear infinite;
+    }
+  }
+}
+
+@keyframes leaf-ans-1 {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+@keyframes leaf-ans-2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(5deg);
+  }
+
+  50% {
+    transform: rotateY(-180deg) rotate(0deg) scale(1.1);
+  }
+}
+
+@keyframes leaf-ans-3 {
+  0%,
+  100% {
+    transform: rotate(-10deg) rotateY(-180deg);
+  }
+
+  50% {
+    transform: rotate(-20deg) rotateY(-180deg);
+  }
+}
+
+.grow-ans, .grow-glass {
+  animation: grow-ans 2s 2.2s backwards;
+}
+
+.shrink-ans {
+ animation: grow-ans 2.3s reverse forwards !important;
+}
+
+@keyframes grow-ans {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes moving-flower-1 {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes blooming-leaf-right {
+  0% {
+    transform-origin: left;
+    transform: rotate(70deg) rotateY(30deg) scale(0);
+  }
+}
+
+@keyframes blooming-leaf-left {
+  0% {
+    transform-origin: right;
+    transform: rotate(-70deg) rotateY(30deg) scale(0);
+  }
+}
+
+@keyframes grow-flower-tree {
+  0% {
+    height: 0;
+    border-radius: 1vmin;
+  }
+}
+
+@keyframes blooming-flower {
+  0% {
+    transform: scale(0);
+  }
+}
+
+@keyframes moving-grass {
+  0%,
+  100% {
+    transform: rotate(-48deg) rotateY(40deg);
+  }
+
+  50% {
+    transform: rotate(-50deg) rotateY(40deg);
+  }
+}
+
+.growing-grass {
+  animation: growing-grass-ans 1s 1.8s backwards;
+}
+
+@keyframes growing-grass-ans {
+  0% {
+    transform: scale(0);
+  }
+}
+
+.not-loaded * {
+  animation-play-state: paused !important;
+}
+
+
+.earth {
+  background-color: #042808;
+  position: absolute;
+  bottom: -4vmin;
+  width: 75vmin;
+  height: 18vmin;
+  margin-right: 3vmin;
+  border-top-left-radius: 22vmin;
+  border-top-right-radius: 22vmin;
+  background-image: linear-gradient(to bottom, rgba(77, 108, 36, 0), #115d0682 30%, #1a2f03ed);
+  box-shadow: 0px 10px 10px 1px #042a05 inset, 0px 0px 5px 1px #233811;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0);
+  animation: moon-appear 2s ease-in-out forwards;
+  
+  &__circle {
+    width: 15vmin;
+    height: 11vmin; 
+    background-image: linear-gradient(to bottom left, transparent, transparent 43%, #113817);
+    box-shadow: -1px 6px 39px 8px #182917, 1px -5px 46px 6px #08300d inset;
+    border-radius: 50%;
+    position: absolute;
+    z-index: -25;
+    opacity: 0;
+    animation: appear 1s ease-out 2s forwards;
+    &--1 {
+      left: 20vmin;
+      top: 2vmin;
+      transform: rotateX(66deg);
+    }
+    &--2 {
+      left: 43vmin;
+      bottom: 11vmin;
+      transform: rotateX(66deg);
+    }
+    &--3 {
+      background-image: linear-gradient(to bottom left, transparent, transparent 43%, #777777);
+    box-shadow: -4px -4px 30px 8px #3a513d, 8px 9px 22px 3px #3a513dc2 inset;
+    width: 5vmin;
+    height: 6vmin;
+    left: 10vmin;
+    top: 15vmin;
+    }
+    &--4 {
+      background-image: linear-gradient(to bottom, transparent, transparent 43%, #777777);
+      box-shadow: -2px -5px 28px 10px #3a513d, 3px 2px 16px 2px #3a513dc2 inset;
+      width: 4vmin;
+      height: 4vmin;
+      right: 9vmin;
+      bottom: 3vmin;
+    }
+    &--5 {
+      background-image: linear-gradient(to bottom right, transparent, transparent 43%, #777777);
+    box-shadow: -5px -4px 26px 0px #3a513d, 4px 3px 27px 0px #3a513dc2 inset;
+      width: 8vmin;
+      height: 7vmin;
+      right: 19vmin;
+      top: 13vmin;
+    }
+  }
+}
+
+
+// Animations
+@keyframes moon-appear {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
