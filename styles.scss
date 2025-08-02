@@ -28,8 +28,8 @@ main {
 .night {
   position: fixed;
   left: 50%;
-  top: 0;
-  transform: translateX(-50%) scale(1.1);
+  top: 0vmin;
+  transform: translateX(-50%) scale(1.2);
   width: 100vw;
   height: 100vh;
   z-index: -9999;
@@ -87,7 +87,7 @@ main {
 
 .flower {
   position: absolute;
-  top: -9vmin;
+  top: -7vmin;
   transform-origin: bottom center;
   z-index: 10;
   --fl-speed: 0.8s;
@@ -391,7 +391,7 @@ main {
 
   &__glass {
     position: absolute;
-    top: -31vmin;
+    top: -28vmin;
     left: -30vmin;
     transform-origin: bottom left;
     transform: rotate(-8deg);
@@ -559,7 +559,7 @@ main {
 
 .reverse-btn {
     position: absolute;
-    bottom: 31vmin;
+    bottom: 27vmin;
     left: -2.5vmin;
     padding: 1vmin;
     font-size: 6.5vmin;
@@ -567,7 +567,7 @@ main {
     display: flex;
     background: transparent;
     color: #535353;
-    border: none;
+    border: none !important;
     border-radius: 24vmin;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -601,16 +601,19 @@ main {
 
 .long-g {
     position: absolute;
-    top: 48vmin;
+    top: 50vmin;
     left: -25vmin;
     transform-origin: bottom left;
     filter: blur(0.2vmin);
-  transform: scale(0.6);
-  opacity: 0.9;
+    transform: scale(0.6);
+    opacity: 0.9;
     z-index: -1;
 
+  &--1, &--2, &--3, &--4 {
+    top: 52vmin;
+  }
+
   &--1 {
-    bottom: 8vmin;
     left: -20vmin;
     transform: scale(0.5) rotate(0deg);
 
@@ -631,7 +634,6 @@ main {
   }
 
   &--2 {
-    bottom: 10vmin;
     left: 4vmin;
     transform-origin: center;
     transform: scale(0.6) rotateX(60deg);
@@ -652,7 +654,6 @@ main {
 
   &--3 {
     left: -2vmin;
-    bottom: 11vmin;
     transform-origin: center;
     transform: scale(0.7) rotateX(60deg) rotateY(162deg);
     .leaf {
@@ -666,7 +667,6 @@ main {
 
   &--4 {
     left: -6vmin;
-    bottom: 10vmin;
     transform-origin: center;
     transform: scale(0.7) rotateX(60deg) rotateY(190deg);
 
@@ -679,9 +679,8 @@ main {
     }
   }
 
-  &--7 {
+  &--5 {
     left: 22vmin;
-    bottom: 9vmin;
     z-index: -1;
     transform: scale(0.6) rotate(4deg);
   }
@@ -853,7 +852,7 @@ main {
 .earth {
   background-color: #042808;
   position: absolute;
-  bottom: -4vmin;
+  bottom: -8vmin;
   width: 75vmin;
   height: 18vmin;
   margin-right: 3vmin;
